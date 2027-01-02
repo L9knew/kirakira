@@ -405,8 +405,8 @@ body.kf-hold *,body.kf-hold *::before,body.kf-hold *::after{animation-play-state
 .im,.im b{color:#ff5a4d!important;font-weight:700}#rot[data-th=c] .im,#rot[data-th=c] .im b{color:#c8141e!important}
 
 /* 資料 */
-.dcs{display:grid;gap:calc(var(--u)*1.6)}.dcs>*{display:grid;grid-template-columns:1fr auto;gap:calc(var(--u)*.4) calc(var(--u)*2);align-items:baseline;border:1px solid var(--au);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1.7) calc(var(--u)*2.6);color:inherit;text-decoration:none}.dcs b{font:700 calc(var(--u)*3.9)/1.35 var(--mi);color:var(--au)}.dcs small{font-size:calc(var(--u)*2.2);opacity:.85}.dcs span{grid-column:1/-1;font-size:calc(var(--u)*2.6);line-height:1.5}.dcs a:active{transform:translateY(1px)}.dcs .no{border-style:dashed;opacity:.65}
-#rot .dcs{width:100%;justify-content:stretch;justify-items:stretch}#rot .dcs>*{width:100%;box-sizing:border-box}#rot .dcs a,#rot .dcs a *{text-decoration:none}
+.doclk{display:grid;gap:calc(var(--u)*1.6)}.doclk>*{display:grid;grid-template-columns:1fr auto;gap:calc(var(--u)*.4) calc(var(--u)*2);align-items:baseline;border:1px solid var(--au);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*1.7) calc(var(--u)*2.6);color:inherit;text-decoration:none}.doclk b{font:700 calc(var(--u)*3.9)/1.35 var(--mi);color:var(--au)}.doclk small{font-size:calc(var(--u)*2.2);opacity:.85}.doclk span{grid-column:1/-1;font-size:calc(var(--u)*2.6);line-height:1.5}.doclk a:active{transform:translateY(1px)}.doclk .no{border-style:dashed;opacity:.65}
+#rot .doclk{width:100%;justify-content:stretch;justify-items:stretch}#rot .doclk>*{width:100%;box-sizing:border-box}#rot .doclk a,#rot .doclk a *{text-decoration:none}
 </style>
 <script id="via-js">
 /* 効果音の大きさ：どの部品が作る音も、出口の手前で同じつまみ（SEG）を通す */
@@ -1862,7 +1862,7 @@ const ulog=()=>frame('更新履歴','',['すべての版'],`${J(ULOG,([v,d,L])=>
 /* 資料。PDFは、このページと同じ場所に置いたファイルを開く。
    「プ」や「ブ」は、送った端末によってファイル名の文字の持ち方が違う（1文字か、2文字に分かれるか）ので、両方をためして、ある方を開く */
 const DOCS=[['キラキラ三麻_ルールブック.pdf','ルールブック','PDF・22ページ・約4MB','役、点数、祝儀、特殊牌、変えられるルールの全部'],['キラキラ三麻_パンフレット.pdf','パンフレット','PDF・4ページ・約5MB','はじめての人に、ゲームを紹介する時に'],['https://github.com/l9knew/kirakira#readme','README','GitHubのページ','始め方、つながらない時、更新の記録']];
-const DU=['','',''],docs=()=>frame('資料','',['資料'],`<p class="sf">新しいタブで開きます。</p><div class="dcs">${J(DOCS,([u,n,k,t],i)=>DU[i]==='x'?`<div class="no"><b>${n}</b><small>${k}</small><span>今は開けません。ファイルが、まだ公開場所に置かれていないようです。</span></div>`:`<a href="${esc(DU[i]||(u.includes(':')?u:encodeURI(u)))}" target="_blank" rel="noopener noreferrer"><b>${n}</b><small>${k}</small><span>${t}</span></a>`)}</div>`);
+const DU=['','',''],docs=()=>frame('資料','',['資料'],`<p class="sf">新しいタブで開きます。</p><div class="doclk">${J(DOCS,([u,n,k,t],i)=>DU[i]==='x'?`<div class="no"><b>${n}</b><small>${k}</small><span>今は開けません。ファイルが、まだ公開場所に置かれていないようです。</span></div>`:`<a href="${esc(DU[i]||(u.includes(':')?u:encodeURI(u)))}" target="_blank" rel="noopener noreferrer"><b>${n}</b><small>${k}</small><span>${t}</span></a>`)}</div>`);
 async function docCk(){if(!location.protocol.startsWith('http'))return;await Promise.all(DOCS.map(async([u],i)=>{if(u.includes(':'))return;let gone=0;for(const f of['NFC','NFD']){const a=encodeURI(u.normalize(f));try{const r=await fetch(a,{method:'HEAD',cache:'no-cache'});if(r.ok){DU[i]=a;return}if(r.status===404)gone++}catch{}}DU[i]=gone===2?'x':''}));if(ui.panel==='doc')draw()}
 const about=()=>{const t=ui.tab,U=(n,v,c,l,u)=>`<tr><td><b>${n}</b>${v}</td><td>${c}</td><td><a href="${u}" target="_blank" rel="noopener noreferrer">${l}</a></td></tr>`;return frame('作品情報','',['作品と権利','遊ぶ時の注意','使っている部品'],t===0?`
 <h2>キラキラ三麻　ver ${VER}</h2><p>2027年1月2日更新（ver 1.0は2026年12月31日公開）<br>制作：${BY}<br>公開場所：https://l9knew.github.io/kirakira/</p>
